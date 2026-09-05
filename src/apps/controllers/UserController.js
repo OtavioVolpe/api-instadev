@@ -13,7 +13,10 @@ class UserController{
         };
         
         const user = await Users.create(req.body);
-        res.send({ user });
+        if(!user){
+            return res.status(400).json({message: 'Failed to create a user!'})
+        }
+        return res.send({ message: 'User created!' });
     };
 }
 module.exports = new UserController();
