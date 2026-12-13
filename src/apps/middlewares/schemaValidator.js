@@ -15,7 +15,7 @@ const schemaValidator = (schema) => (req, res, next) => {
             SchemaError: messageError,
         });
     }
-    next();
+    return next();
 }
 
 module.exports = schemaValidator;
